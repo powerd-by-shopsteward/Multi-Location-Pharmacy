@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { Component, useMemo, useState } from 'react';
 import type { AppPage } from './types/erp';
 import { ErpProvider, useErp } from './store/erpStore';
 import { Layout } from './components/Layout';
@@ -100,10 +100,58 @@ function ErpRouter() {
   );
 }
 
+interface ErrorBoundaryState {
+  hasError: boolean;
+  message: string;
+}
+
+class AppErrorBoundary extends Component<{ children: React.ReactNode }, ErrorBoundaryState> {
+  state: ErrorBoundaryState = { hasError: false, message: '' };
+
+  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+    return { hasError: true, message: error?.message || 'Unexpected application error' };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen bg-[#F7F7FB] flex items-center justify-center p-6">
+          <div className="bg-white border border-[#E9EAF0] rounded-2xl p-6 max-w-md w-full space-y-3 text-xs">
+            <h1 className="text-base font-bold text-[#111827]">Unable to load MediStore ERP</h1>
+            <p className="text-[#6B7280]">{this.state.message}</p>
+            <div className="flex gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="px-4 py-2 rounded-xl bg-[#5B5BD6] text-white font-semibold"
+              >
+                Reload Page
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  localStorage.removeItem('medistore_erp_state_v1');
+                  window.location.reload();
+                }}
+                className="px-4 py-2 rounded-xl border border-[#E9EAF0] text-[#4B5563] font-medium"
+              >
+                Reset Local Cache
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   return (
-    <ErpProvider>
-      <ErpRouter />
-    </ErpProvider>
+    <AppErrorBoundary>
+      <ErpProvider>
+        <ErpRouter />
+      </ErpProvider>
+    </AppErrorBoundary>
   );
 }
