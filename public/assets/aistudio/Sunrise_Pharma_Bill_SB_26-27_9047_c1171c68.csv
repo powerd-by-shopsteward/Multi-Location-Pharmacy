@@ -1,0 +1,16 @@
+﻿Bill Details
+Bill No.,SB/26-27/9047
+Date,16-12-2026
+Supplier,Sunrise Pharma Distributors, Mumbai
+Buyer,Shree Balaji Medical, Pune
+Buyer GSTIN,27AAQPB4821K1ZK
+
+Item No.,Item,HSN,Batch,Expiry,Quantity,Rate (₹),Discount,GST Rate,Taxable Amount (₹),GST Amount (₹),Line Total incl. GST (₹)
+1,"Paracetamol 650 mg, 15 tabs – Sunrise Pharma",3004,PCM2411,08/2028,2 strip,31.9,10%,5,57.42,2.87,60.29
+2,"Amoxicillin 500 mg, 10 caps – Medilife Labs (Sch. H)",3004,AMX0921,05/2028,2 strip,104.76,10%,5,188.57,9.43,198.0
+3,Cough Syrup 100 ml – Kavya Healthcare,3004,CS2607,01/2028,1 btl,118.1,–,5,118.1,5.91,124.01
+4,ORS Sachet 21 g – Sunrise Pharma,3004,OR1150,11/2027,5 pcs,20.95,–,5,104.75,5.24,109.99
+
+Taxable Subtotal (₹),468.84
+Total GST (₹),23.45
+Grand Total incl. GST (₹),492.29

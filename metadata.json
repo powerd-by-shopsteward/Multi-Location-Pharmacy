@@ -1,0 +1,6 @@
+{
+  "name": "MediStore Multi-Branch Pharmacy ERP",
+  "description": "Multi-branch Indian Pharmacy ERP and POS for 1 Central Godown and 3 Retail Shops with single-GSTIN billing, inter-branch transfers, Schedule H/H1 compliance, and thermal/A4 printing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
